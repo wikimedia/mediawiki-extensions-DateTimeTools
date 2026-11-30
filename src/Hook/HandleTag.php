@@ -53,9 +53,15 @@ class HandleTag implements ParserFirstCallInitHook {
 		}
 		$language = RequestContext::getMain()->getLanguage();
 		if ( $this->dateTimeParser->isMidnight( $dt ) ) {
-			$formatted = $language->userDate( $dt->format( 'YmdHid' ), $parser->getUserIdentity() );
+			// A date without a time is the same day everywhere: no timezone correction
+			$formatted = $language->userDate(
+				$dt->format( 'YmdHis' ), $parser->getUserIdentity(), [ 'timecorrection' => false ]
+			);
 		} else {
-			$formatted = $language->userTimeAndDate( $dt->format( 'YmdHid' ), $parser->getUserIdentity() );
+			// MediaWiki timestamps are UTC; the reader's timezone is applied when formatting
+			$formatted = $language->userTimeAndDate(
+				$this->dateTimeParser->toUtcTimestamp( $dt ), $parser->getUserIdentity()
+			);
 		}
 
 		$parser->getOutput()->addModuleStyles( [ 'ext.dateTimeTools.styles' ] );

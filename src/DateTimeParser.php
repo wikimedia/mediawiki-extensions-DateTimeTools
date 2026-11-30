@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\DateTimeTools;
 
 use DateTime;
+use DateTimeZone;
 
 class DateTimeParser {
 
@@ -55,11 +56,20 @@ class DateTimeParser {
 	}
 
 	/**
+	 * MediaWiki timestamp (UTC) of a date and time. Input without an offset is in the wiki's
+	 * timezone ($wgLocaltimezone), as parseTimestamp() reads it.
+	 *
+	 * @param DateTime $dt
+	 *
+	 * @return string e.g. "20190202061245"
+	 */
+	public function toUtcTimestamp( DateTime $dt ): string {
+		return $this->toUtc( $dt )->format( 'YmdHis' );
+	}
+
+	/**
 	 * Machine-readable value for the `datetime` attribute of a `<time>` element:
 	 * the date alone at midnight, the date and time in UTC otherwise.
-	 *
-	 * The tag shows the date and time of `$dt` read as UTC (MediaWiki timestamps are UTC),
-	 * so the value reads it as UTC too, to describe the time that is shown.
 	 *
 	 * @param DateTime $dt
 	 *
@@ -69,6 +79,17 @@ class DateTimeParser {
 		if ( $this->isMidnight( $dt ) ) {
 			return $dt->format( 'Y-m-d' );
 		}
-		return $dt->format( 'Y-m-d\\TH:i:s\\Z' );
+		return $this->toUtc( $dt )->format( 'Y-m-d\\TH:i:s\\Z' );
+	}
+
+	/**
+	 * @param DateTime $dt
+	 *
+	 * @return DateTime
+	 */
+	private function toUtc( DateTime $dt ): DateTime {
+		$utc = clone $dt;
+		$utc->setTimezone( new DateTimeZone( 'UTC' ) );
+		return $utc;
 	}
 }
