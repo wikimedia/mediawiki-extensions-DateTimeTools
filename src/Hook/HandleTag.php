@@ -59,8 +59,9 @@ class HandleTag implements ParserFirstCallInitHook {
 		}
 
 		$parser->getOutput()->addModuleStyles( [ 'ext.dateTimeTools.styles' ] );
-		return Html::element( 'span', [
-			'class' => 'datetime'
+		return Html::element( 'time', [
+			'class' => 'datetime',
+			'datetime' => $this->dateTimeParser->toMachineReadable( $dt )
 		], $formatted );
 	}
 }
