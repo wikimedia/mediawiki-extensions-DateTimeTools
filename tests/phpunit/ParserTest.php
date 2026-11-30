@@ -37,4 +37,43 @@ class ParserTest extends TestCase {
 			],
 		];
 	}
+
+	/**
+	 * @param string $input
+	 * @param string $expected
+	 *
+	 * @covers \MediaWiki\Extension\DateTimeTools\DateTimeParser::toMachineReadable
+	 * @dataProvider provideMachineReadable
+	 * @return void
+	 */
+	public function testToMachineReadable( $input, $expected ) {
+		$parser = new DateTimeParser();
+		$this->assertSame( $expected, $parser->toMachineReadable( $parser->parseTimestamp( $input ) ) );
+	}
+
+	public static function provideMachineReadable() {
+		return [
+			'date only' => [ '2026-12-31', '2026-12-31' ],
+			'date and time' => [ '2026-12-31 10:15', '2026-12-31T10:15:00Z' ],
+			'with offset' => [ '2026-12-31T10:15:00+02:00', '2026-12-31T08:15:00Z' ],
+		];
+	}
+
+	/**
+	 * @covers \MediaWiki\Extension\DateTimeTools\DateTimeParser::toMachineReadable
+	 * @return void
+	 */
+	public function testToMachineReadableMatchesTheShownTimeInOtherServerTimezones() {
+		$timezone = date_default_timezone_get();
+		date_default_timezone_set( 'Europe/Berlin' );
+		try {
+			$parser = new DateTimeParser();
+			$this->assertSame(
+				'2026-12-31T10:15:00Z',
+				$parser->toMachineReadable( $parser->parseTimestamp( '2026-12-31 10:15' ) )
+			);
+		} finally {
+			date_default_timezone_set( $timezone );
+		}
+	}
 }
