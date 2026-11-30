@@ -60,20 +60,34 @@ class ParserTest extends TestCase {
 	}
 
 	/**
+	 * @covers \MediaWiki\Extension\DateTimeTools\DateTimeParser::toUtcTimestamp
 	 * @covers \MediaWiki\Extension\DateTimeTools\DateTimeParser::toMachineReadable
 	 * @return void
 	 */
-	public function testToMachineReadableMatchesTheShownTimeInOtherServerTimezones() {
+	public function testInputIsInTheWikiTimezone() {
 		$timezone = date_default_timezone_get();
+		// MediaWiki sets the default timezone to $wgLocaltimezone
 		date_default_timezone_set( 'Europe/Berlin' );
 		try {
 			$parser = new DateTimeParser();
-			$this->assertSame(
-				'2026-12-31T10:15:00Z',
-				$parser->toMachineReadable( $parser->parseTimestamp( '2026-12-31 10:15' ) )
-			);
+			$dt = $parser->parseTimestamp( '2026-12-31 10:15:30' );
+			$this->assertSame( '20261231091530', $parser->toUtcTimestamp( $dt ) );
+			$this->assertSame( '2026-12-31T09:15:30Z', $parser->toMachineReadable( $dt ) );
+			$this->assertSame( '2026-12-31', $parser->toMachineReadable( $parser->parseTimestamp( '2026-12-31' ) ) );
 		} finally {
 			date_default_timezone_set( $timezone );
 		}
+	}
+
+	/**
+	 * @covers \MediaWiki\Extension\DateTimeTools\DateTimeParser::toUtcTimestamp
+	 * @return void
+	 */
+	public function testToUtcTimestampKeepsTheSeconds() {
+		$parser = new DateTimeParser();
+		$this->assertSame(
+			'20260305101530',
+			$parser->toUtcTimestamp( $parser->parseTimestamp( '2026-03-05T10:15:30+00:00' ) )
+		);
 	}
 }
