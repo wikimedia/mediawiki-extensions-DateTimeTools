@@ -21,7 +21,7 @@ class ParserTest extends TestCase {
 		$this->assertEquals( $expected, $dates[0]['datetime'] );
 	}
 
-	public function provideData() {
+	public static function provideData() {
 		return [
 			[
 				'<datetime>20190202061245</datetime>',
