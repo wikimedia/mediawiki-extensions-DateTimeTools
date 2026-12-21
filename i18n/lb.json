@@ -4,7 +4,9 @@
 			"Volvox"
 		]
 	},
+	"datetimetools-desc": "Stellt Datumsgeschier am VisualEditor zur Verfügung",
 	"datetimetools-ve-inspector-title": "Datum änneren",
 	"datetimetools-ve-inspector-date-picker-label": "Datum eraussichen",
-	"datetimetools-droplet-date-name": "Datum"
+	"datetimetools-droplet-date-name": "Datum",
+	"datetimetools-droplet-date-description": "Setzt en Datum an"
 }
