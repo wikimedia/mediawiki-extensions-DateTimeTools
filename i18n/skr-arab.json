@@ -1,9 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"datetimetools-ve-inspector-date-picker-label": "تریخ چݨو",
-	"datetimetools-droplet-date-name": "تریخ"
+	"datetimetools-droplet-date-name": "تریخ",
+	"datetimetools-desc": "VisualEditor وچ تاریخ اوزار ݙیندی ہے",
+	"datetimetools-ve-inspector-title": "تاریخ سودھو",
+	"datetimetools-droplet-date-description": "تاریخ پیندی ہے"
 }
